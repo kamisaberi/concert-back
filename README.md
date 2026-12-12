@@ -105,6 +105,7 @@ The initial schema migration lives in `alembic/versions/`.
 | Admin | `admin@aryotik.com` | `1234` | `09120000001` |
 | Organizer (cinema chain) | `cinema@aryotik.com` | `1234` | `09120000002` |
 | Organizer (concert) | `live@aryotik.com` | `1234` | `09120000003` |
+| Organizer (theater) | `theater@aryotik.com` | `1234` | `09120000004` |
 | Customer | `sara.ahmadi@example.com` | `1234` | `09121234567` |
 | Gate staff | `staff@aryotik.com` | `1234` | `09120000009` |
 

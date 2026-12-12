@@ -88,3 +88,19 @@ async def apply_promo(
     result["subtotal_toman"] = reservation.subtotal_toman
     result["service_fee_toman"] = reservation.service_fee_toman
     return result
+
+
+@router.delete("/reservations/{reservation_id}/promo")
+async def clear_promo(
+    reservation_id: int,
+    user: CustomerUser,
+    session: SessionDep,
+) -> dict:
+    reservation = await _owned_reservation(session, user, reservation_id)
+    if reservation.status != "active":
+        raise conflict("reservation_inactive", "This reservation is no longer active.")
+    result = await booking_service.clear_promo(session, reservation)
+    await session.commit()
+    result["subtotal_toman"] = reservation.subtotal_toman
+    result["service_fee_toman"] = reservation.service_fee_toman
+    return result

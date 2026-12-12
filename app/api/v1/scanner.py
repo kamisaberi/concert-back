@@ -16,6 +16,7 @@ from app.models import (
     GateStaffAssignment,
     Order,
     Showtime,
+    ShowtimeTier,
     Ticket,
     User,
     UserRole,
@@ -67,7 +68,18 @@ async def _headcount(session, showtime_id: int) -> dict:
             )
         )
     ).scalar_one()
-    return {"total_sold": int(sold), "checked_in_count": int(checked_in)}
+    capacity = (
+        await session.execute(
+            select(func.coalesce(func.sum(ShowtimeTier.capacity), 0)).where(
+                ShowtimeTier.showtime_id == showtime_id
+            )
+        )
+    ).scalar_one()
+    return {
+        "total_sold": int(sold),
+        "checked_in_count": int(checked_in),
+        "capacity": int(capacity),
+    }
 
 
 @router.get("/showtimes")

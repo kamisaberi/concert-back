@@ -317,3 +317,17 @@ async def apply_promo(
         "new_final_amount_toman": totals["total_toman"],
         "message": "ok",
     }
+
+
+async def clear_promo(session: AsyncSession, reservation: Reservation) -> dict:
+    totals = totals_for(reservation.subtotal_toman, 0)
+    reservation.discount_toman = 0
+    reservation.service_fee_toman = totals["service_fee_toman"]
+    reservation.total_toman = totals["total_toman"]
+    reservation.promo_code = None
+    await session.flush()
+    return {
+        "promo_code": None,
+        "discount_toman": 0,
+        "total_toman": totals["total_toman"],
+    }

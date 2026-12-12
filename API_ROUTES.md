@@ -123,6 +123,7 @@ capacity. Returns `Reservation` (see below) with `expires_at`, `remaining_second
 | `GET /booking/reservations/{id}` | `customer+` (owner) | — | Reservation with live `remaining_seconds` |
 | `DELETE /booking/reservations/{id}` | `customer+` (owner) | — | `{ status: "released", reservation_id }` (frees seats immediately) |
 | `POST /booking/reservations/{id}/promo` | `customer+` (owner) | `{ "promo_code": "MELO20" }` | `{ is_valid, discount_amount_toman, new_final_amount_toman, message, subtotal_toman, service_fee_toman }` |
+| `DELETE /booking/reservations/{id}/promo` | `customer+` (owner) | - | Clears the promo and restores pre-discount totals |
 
 Promo codes seeded: `MELO20` (20%, cap 2,000,000), `NOWRUZ` (fixed 300,000,
 min 1,000,000), `STUDENT10` (10%, cap 900,000).
@@ -172,6 +173,7 @@ organizer wallet credited, order → `paid`. On failure/expiry: seats released.
 | :--- | :--- | :--- | :--- |
 | `GET /orders/me?status&page&limit` | Any auth | — | `{ items: [OrderSummary], pagination }` |
 | `GET /orders/me/{order_id}` | Any auth (owner) | — | `OrderDetail` incl. `tickets[]` |
+| `GET /orders/me/by-code/{code}` | Any auth (owner) | — | `OrderDetail` by order code (used by the checkout result page) |
 | `GET /tickets/me?filter=all\|upcoming\|past` | Any auth | — | `{ items: [Ticket], count }` |
 | `GET /tickets/{ticket_id}/pdf?lang=fa\|en` | Any auth (owner) | — | `application/pdf` — bilingual branded e-ticket with QR |
 

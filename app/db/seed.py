@@ -326,7 +326,7 @@ EVENTS = [
              dict(code="regular", color="regular", name_fa="رده عادی", name_en="Regular", price_toman=350000, capacity=150),
          ),
          showtimes=[(1, 20, 0), (1, 22, 30)]),
-    dict(slug="zari-khanom-3", org="cinema", venue="areke-iranian", category="theater",
+    dict(slug="zari-khanom-3", org="theater", venue="areke-iranian", category="theater",
          city="tehran", mode="seated", image="/images/poster-comedy.jpg", banner="/images/hero-theater.jpg",
          title_fa="قهوه‌خانه زری خانوم ۳", title_en="Zari Khanom's Coffeehouse 3",
          subtitle_fa="نمایش کمدی", subtitle_en="Comedy play", rating=4.8, reviews=356,
@@ -411,15 +411,15 @@ EVENTS = [
          artists=["maziar-fallahi"],
          tiers=_tiers(dict(code="cip", color="cip", name_fa="تجربه CIP", name_en="CIP experience", price_toman=1800000, capacity=60), dict(code="vip", color="vip", name_fa="بلیت ویژه", name_en="VIP seat", price_toman=1100000, capacity=160), dict(code="regular", color="regular", name_fa="ایستاده", name_en="Standing", price_toman=600000, capacity=300)),
          showtimes=[(8, 21, 0)]),
-    dict(slug="hamlet-tehran", org="cinema", venue="vahdat-hall", category="theater", city="tehran", mode="seated", image="/images/poster-hamim.jpg", banner="/images/hero-theater.jpg",
+    dict(slug="hamlet-tehran", org="theater", venue="vahdat-hall", category="theater", city="tehran", mode="seated", image="/images/poster-hamim.jpg", banner="/images/hero-theater.jpg",
          title_fa="هملت", title_en="Hamlet", subtitle_fa="نمایشنامه شکسپیر", subtitle_en="Shakespeare's tragedy", trending=True, rating=4.8, reviews=420,
          tiers=_tiers(dict(code="vip", color="vip", name_fa="بلیت ویژه", name_en="VIP seat", price_toman=1000000, capacity=200), dict(code="regular", color="regular", name_fa="رده عادی", name_en="Regular", price_toman=550000, capacity=600)),
          showtimes=[(6, 19, 30), (7, 19, 30)]),
-    dict(slug="the-mousetrap", org="cinema", venue="rudaki-hall", category="theater", city="tehran", mode="seated", image="/images/poster-comedy.jpg", banner="/images/hero-theater.jpg",
+    dict(slug="the-mousetrap", org="theater", venue="rudaki-hall", category="theater", city="tehran", mode="seated", image="/images/poster-comedy.jpg", banner="/images/hero-theater.jpg",
          title_fa="تلّه موش", title_en="The Mousetrap", subtitle_fa="معمایی آگاتا کریستی", subtitle_en="An Agatha Christie mystery", rating=4.6, reviews=210,
          tiers=_tiers(dict(code="vip", color="vip", name_fa="بلیت ویژه", name_en="VIP seat", price_toman=850000, capacity=80), dict(code="regular", color="regular", name_fa="رده عادی", name_en="Regular", price_toman=450000, capacity=280)),
          showtimes=[(13, 19, 0)]),
-    dict(slug="le-mis-musical", org="cinema", venue="areke-iranian", category="theater", city="tehran", mode="seated", image="/images/poster-hamim.jpg", banner="/images/hero-theater.jpg",
+    dict(slug="le-mis-musical", org="theater", venue="areke-iranian", category="theater", city="tehran", mode="seated", image="/images/poster-hamim.jpg", banner="/images/hero-theater.jpg",
          title_fa="بینوایان — موزیکال", title_en="Les Misérables — Musical", subtitle_fa="موزیکال بزرگ", subtitle_en="The grand musical", featured=True, rating=4.9, reviews=530,
          tiers=_tiers(dict(code="cip", color="cip", name_fa="تجربه CIP", name_en="CIP experience", price_toman=1500000, capacity=60), dict(code="vip", color="vip", name_fa="بلیت ویژه", name_en="VIP seat", price_toman=950000, capacity=120), dict(code="regular", color="regular", name_fa="رده عادی", name_en="Regular", price_toman=500000, capacity=240)),
          showtimes=[(24, 19, 30)]),
@@ -465,7 +465,7 @@ EVENTS = [
          artists=["mahsa-navab"],
          tiers=_tiers(dict(code="vip", color="vip", name_fa="بلیت ویژه", name_en="VIP seat", price_toman=900000, capacity=80), dict(code="regular", color="regular", name_fa="رده عادی", name_en="Regular", price_toman=450000, capacity=200)),
          showtimes=[(10, 21, 0)]),
-    dict(slug="tabriz-theater-festival", org="cinema", venue="tabriz-parvin", category="theater", city="tabriz", mode="seated", image="/images/poster-hamim.jpg", banner="/images/hero-theater.jpg",
+    dict(slug="tabriz-theater-festival", org="theater", venue="tabriz-parvin", category="theater", city="tabriz", mode="seated", image="/images/poster-hamim.jpg", banner="/images/hero-theater.jpg",
          title_fa="جشنواره تئاتر تبریز", title_en="Tabriz Theater Festival", subtitle_fa="نمایش‌های منتخب", subtitle_en="Selected plays", rating=4.3, reviews=60,
          tiers=_tiers(dict(code="regular", color="regular", name_fa="رده عادی", name_en="Regular", price_toman=400000, capacity=300)),
          showtimes=[(21, 19, 0)]),
@@ -727,6 +727,8 @@ async def seed_all(session: AsyncSession) -> None:
                                   phone="09120000002", role=UserRole.organizer.value)
     live_org = await _make_user(session, full_name="نیلوفر موسوی", email="live@aryotik.com",
                                 phone="09120000003", role=UserRole.organizer.value)
+    theater_org = await _make_user(session, full_name="مدیر تئاتر شهر", email="theater@aryotik.com",
+                                   phone="09120000004", role=UserRole.organizer.value)
     customer = await _make_user(session, full_name="سارا احمدی", email="sara.ahmadi@example.com",
                                 phone="09121234567", role=UserRole.customer.value)
     amir = await _make_user(session, full_name="امیر رضایی", email="amir@example.com",
@@ -779,6 +781,16 @@ async def seed_all(session: AsyncSession) -> None:
                 bio="درخواست تازه برای همکاری.",
                 status="pending",
             ),
+            OrganizerProfile(
+                user_id=theater_org.id,
+                organization_name_fa="گروه تئاتر شهر",
+                organization_name_en="Shahr Theater Group",
+                contact_phone=theater_org.phone,
+                sheba_iban="IR820170000000444455556666",
+                bio="تولیدکننده نمایش‌های صحنه‌ای و موزیکال.",
+                status="approved",
+                reviewed_at=utcnow(),
+            ),
         ]
     )
     await session.flush()
@@ -802,7 +814,7 @@ async def seed_all(session: AsyncSession) -> None:
     await session.flush()
 
     # ── events ───────────────────────────────────────────────────────────────
-    organizers = {"cinema": cinema_org, "live": live_org}
+    organizers = {"cinema": cinema_org, "live": live_org, "theater": theater_org}
     events = await _seed_events(session, organizers, venues, artists)
 
     # ── promo codes ──────────────────────────────────────────────────────────
