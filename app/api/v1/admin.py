@@ -18,10 +18,8 @@ from app.models import (
     User,
     UserRole,
     Venue,
-    WalletTransaction,
 )
 from app.schemas.admin import (
-    BannerInput,
     CmsBannersUpdate,
     CommissionUpdate,
     EventApproval,

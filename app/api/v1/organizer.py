@@ -7,11 +7,11 @@ import io
 from fastapi import APIRouter, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy import func, select
-from sqlalchemy.orm import joinedload, selectinload
+from sqlalchemy.orm import joinedload
 
 from app.api.deps import CustomerUser, OrganizerUser, SessionDep
 from app.core.exceptions import bad_request, conflict, forbidden, not_found
-from app.core.security import hash_password, payout_reference, utcnow
+from app.core.security import hash_password, payout_reference
 from app.models import (
     Event,
     GateStaffAssignment,
@@ -19,7 +19,6 @@ from app.models import (
     OrganizerProfile,
     PayoutRequest,
     PromoCode,
-    Showtime,
     Ticket,
     User,
     UserRole,

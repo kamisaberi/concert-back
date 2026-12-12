@@ -528,8 +528,8 @@ async def seed_all(session: AsyncSession) -> None:
     logger.info("Seeding demo data…")
 
     # ── users ────────────────────────────────────────────────────────────────
-    admin = await _make_user(session, full_name="مدیر پلتفرم آریوتیک", email="admin@aryotik.com",
-                             phone="09120000001", role=UserRole.admin.value)
+    await _make_user(session, full_name="مدیر پلتفرم آریوتیک", email="admin@aryotik.com",
+                     phone="09120000001", role=UserRole.admin.value)
     cinema_org = await _make_user(session, full_name="مدیر سینما پارس", email="cinema@aryotik.com",
                                   phone="09120000002", role=UserRole.organizer.value)
     live_org = await _make_user(session, full_name="نیلوفر موسوی", email="live@aryotik.com",

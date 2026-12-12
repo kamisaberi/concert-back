@@ -6,12 +6,10 @@ from datetime import timedelta
 
 from fastapi import APIRouter, status
 from sqlalchemy import func, select
-from sqlalchemy.orm import joinedload
 
-from app.api.deps import CurrentUser, OptionalUser, SessionDep
+from app.api.deps import CurrentUser, SessionDep
 from app.core.config import settings
-from app.core.exceptions import conflict, not_found, unauthorized
-from app.core.i18n import resolve_lang
+from app.core.exceptions import conflict, unauthorized
 from app.core.security import (
     REFRESH,
     create_access_token,

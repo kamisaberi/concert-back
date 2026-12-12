@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import random
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings

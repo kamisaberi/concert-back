@@ -1,11 +1,9 @@
 """Catalog models: venues, reusable seat-map templates and artists."""
 from __future__ import annotations
 
-from datetime import datetime
 
 from sqlalchemy import (
     Boolean,
-    DateTime,
     Float,
     ForeignKey,
     Integer,

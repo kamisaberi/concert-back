@@ -16,7 +16,6 @@ from app.models import (
     ReservationItem,
     SeatInstance,
     Showtime,
-    ShowtimeTier,
     TicketTier,
     User,
 )

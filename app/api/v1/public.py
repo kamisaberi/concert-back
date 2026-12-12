@@ -5,7 +5,6 @@ from datetime import datetime
 
 from fastapi import APIRouter, Query, Request
 from sqlalchemy import func, select
-from sqlalchemy.orm import joinedload, selectinload
 
 from app.api.deps import OptionalUser, SessionDep
 from app.core.i18n import L
@@ -15,7 +14,6 @@ from app.models import (
     CmsBanner,
     Event,
     Event as EventModel,
-    Showtime,
     TicketTier,
     Venue,
     event_artists,
