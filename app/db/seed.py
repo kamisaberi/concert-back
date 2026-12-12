@@ -71,6 +71,7 @@ async def _make_user(
     phone: str,
     role: str,
     lang: str = "fa",
+    points: int = 0,
 ) -> User:
     user = User(
         full_name=full_name,
@@ -79,6 +80,7 @@ async def _make_user(
         hashed_password=hash_password(PASSWORD),
         role=role,
         preferred_lang=lang,
+        points=points,
         is_phone_verified=True,
         is_email_verified=True,
         city="tehran",
@@ -730,21 +732,21 @@ async def seed_all(session: AsyncSession) -> None:
     theater_org = await _make_user(session, full_name="مدیر تئاتر شهر", email="theater@aryotik.com",
                                    phone="09120000004", role=UserRole.organizer.value)
     customer = await _make_user(session, full_name="سارا احمدی", email="sara.ahmadi@example.com",
-                                phone="09121234567", role=UserRole.customer.value)
+                                phone="09121234567", role=UserRole.customer.value, points=1280)
     amir = await _make_user(session, full_name="امیر رضایی", email="amir@example.com",
-                            phone="09121234568", role=UserRole.customer.value)
+                            phone="09121234568", role=UserRole.customer.value, points=640)
     negar = await _make_user(session, full_name="نگار کریمی", email="negar@example.com",
-                             phone="09121234569", role=UserRole.customer.value)
+                             phone="09121234569", role=UserRole.customer.value, points=320)
     hossein = await _make_user(session, full_name="حسین نادری", email="hossein@example.com",
-                               phone="09121234570", role=UserRole.customer.value)
+                               phone="09121234570", role=UserRole.customer.value, points=180)
     mahsa = await _make_user(session, full_name="مهسا شریفی", email="mahsa@example.com",
-                             phone="09121234571", role=UserRole.customer.value)
+                             phone="09121234571", role=UserRole.customer.value, points=90)
     kian = await _make_user(session, full_name="کیان مرادی", email="kian@example.com",
-                            phone="09121234572", role=UserRole.customer.value)
+                            phone="09121234572", role=UserRole.customer.value, points=60)
     roya = await _make_user(session, full_name="رویا تهرانی", email="roya@example.com",
-                            phone="09121234573", role=UserRole.customer.value)
+                            phone="09121234573", role=UserRole.customer.value, points=450)
     sam = await _make_user(session, full_name="سام رضایی", email="sam@example.com",
-                           phone="09121234574", role=UserRole.customer.value)
+                           phone="09121234574", role=UserRole.customer.value, points=210)
     gate_staff = await _make_user(session, full_name="نگهبان درب", email="staff@aryotik.com",
                                   phone="09120000009", role=UserRole.gate_staff.value)
     applicant = await _make_user(session, full_name="متقاضی همکاری", email="applicant@example.com",

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Query
 from sqlalchemy import delete, func, select
-from sqlalchemy.orm import joinedload
+from sqlalchemy.orm import joinedload, selectinload
 
 from app.api.deps import AdminUser, SessionDep
 from app.core.exceptions import bad_request, not_found
@@ -294,6 +294,7 @@ async def list_all_orders(
             .options(
                 joinedload(Order.event).joinedload(Event.venue),
                 joinedload(Order.showtime),
+                selectinload(Order.tickets),
             )
             .order_by(Order.id.desc())
             .offset((page - 1) * limit)
