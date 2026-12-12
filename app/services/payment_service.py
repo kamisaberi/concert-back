@@ -118,7 +118,7 @@ async def _issue_tickets(
         if item.kind == "tier":
             for _ in range(item.quantity):
                 code = ticket_code()
-                session.add(
+                order.tickets.append(
                     Ticket(
                         code=code,
                         order_id=order.id,
@@ -134,7 +134,7 @@ async def _issue_tickets(
             await _bump_inventory(session, order.showtime_id, item.tier_id, item.quantity)
         else:
             code = ticket_code()
-            session.add(
+            order.tickets.append(
                 Ticket(
                     code=code,
                     order_id=order.id,

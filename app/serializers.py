@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import Iterable
 
+from sqlalchemy import inspect
+
 from app.core.i18n import LL, L
 from app.core.security import iso
 from app.models import (
@@ -27,6 +29,18 @@ from app.models import (
 )
 
 
+def _rel(obj, name, default=None):
+    """Return a relationship value only when already loaded (never lazy-loads)."""
+    if obj is None:
+        return default
+    try:
+        if name in inspect(obj).unloaded:
+            return default
+        return getattr(obj, name)
+    except Exception:  # noqa: BLE001
+        return default
+
+
 def _float(value) -> float:
     try:
         return round(float(value), 2)
@@ -38,13 +52,7 @@ def _float(value) -> float:
 
 
 def user_public(user: User, *, include_profile: bool = True) -> dict:
-    from sqlalchemy import inspect
-
-    profile = None
-    if include_profile:
-        state = inspect(user)
-        if "organizer_profile" not in state.unloaded:
-            profile = user.organizer_profile
+    profile = _rel(user, "organizer_profile") if include_profile else None
     data = {
         "id": user.id,
         "full_name": user.full_name,
@@ -313,21 +321,21 @@ def reservation_out(r: Reservation) -> dict:
 
 
 def order_out(o: Order, *, include_tickets: bool = True) -> dict:
+    event = _rel(o, "event")
+    showtime = _rel(o, "showtime")
+    venue = _rel(event, "venue") if event else None
+    tickets = _rel(o, "tickets", []) or []
     data = {
         "id": o.id,
         "order_id": o.code,
         "status": o.status,
         "user_id": o.user_id,
         "event_id": o.event_id,
-        "event_slug": o.event.slug if getattr(o, "event", None) else None,
-        "event_title": L(o.event.title_fa, o.event.title_en)
-        if getattr(o, "event", None)
-        else None,
+        "event_slug": event.slug if event else None,
+        "event_title": L(event.title_fa, event.title_en) if event else None,
         "showtime_id": o.showtime_id,
-        "date": iso(o.showtime.start_at) if getattr(o, "showtime", None) else None,
-        "venue": L(o.event.venue.name_fa, o.event.venue.name_en)
-        if getattr(o, "event", None) and getattr(o.event, "venue", None)
-        else None,
+        "date": iso(showtime.start_at) if showtime else None,
+        "venue": L(venue.name_fa, venue.name_en) if venue else None,
         "attendee": {
             "full_name": o.attendee_name,
             "phone": o.attendee_phone,
@@ -344,7 +352,7 @@ def order_out(o: Order, *, include_tickets: bool = True) -> dict:
         "organizer_net_toman": o.organizer_net_toman,
         "payment_method": "shaparak",
         "shaparak_ref_id": o.shaparak_ref_id,
-        "ticket_count": len(getattr(o, "tickets", []) or []),
+        "ticket_count": len(tickets),
         "gate": o.gate,
         "created_at": iso(o.created_at),
         "paid_at": iso(o.paid_at),
@@ -352,13 +360,16 @@ def order_out(o: Order, *, include_tickets: bool = True) -> dict:
         "refund_reason": o.refund_reason,
     }
     if include_tickets:
-        data["tickets"] = [ticket_out(t) for t in getattr(o, "tickets", []) or []]
+        data["tickets"] = [ticket_out(t) for t in tickets]
     return data
 
 
 def ticket_out(t: Ticket) -> dict:
-    ev = getattr(t, "event", None)
-    st = getattr(t, "showtime", None)
+    ev = _rel(t, "event")
+    st = _rel(t, "showtime")
+    tier = _rel(t, "tier")
+    st_event = _rel(st, "event")
+    venue = _rel(ev, "venue") or _rel(st_event, "venue")
     return {
         "id": t.id,
         "ticket_code": t.code,
@@ -370,11 +381,9 @@ def ticket_out(t: Ticket) -> dict:
         "event_image": ev.image if ev else None,
         "showtime_id": t.showtime_id,
         "date": iso(st.start_at) if st else None,
-        "venue": L(st.event.venue.name_fa, st.event.venue.name_en)
-        if st and getattr(st, "event", None) and getattr(st.event, "venue", None)
-        else None,
-        "tier_name": L(t.tier.name_fa, t.tier.name_en) if getattr(t, "tier", None) else None,
-        "tier_color": t.tier.color if getattr(t, "tier", None) else None,
+        "venue": L(venue.name_fa, venue.name_en) if venue else None,
+        "tier_name": L(tier.name_fa, tier.name_en) if tier else None,
+        "tier_color": tier.color if tier else None,
         "seat_label": t.seat_label,
         "attendee_name": t.attendee_name,
         "qr_payload": t.qr_payload,

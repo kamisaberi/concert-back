@@ -53,5 +53,7 @@ class GateStaffAssignment(PKMixin, TimestampMixin, Base):
     )
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    staff: Mapped["User"] = relationship(back_populates="staff_assignments")  # noqa: F821
+    staff: Mapped["User"] = relationship(  # noqa: F821
+        back_populates="staff_assignments", foreign_keys=[staff_id]
+    )
     event: Mapped["Event"] = relationship()  # noqa: F821

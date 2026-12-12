@@ -119,9 +119,9 @@ async def decide_organizer(
 async def list_event_submissions(
     user: AdminUser, session: SessionDep, status: str = "pending"
 ) -> dict:
-        query = select(Event).where(Event.approval_status == status).options(
-            joinedload(Event.organizer).joinedload(User.organizer_profile)
-        )
+    query = select(Event).where(Event.approval_status == status).options(
+        joinedload(Event.organizer).joinedload(User.organizer_profile)
+    )
     rows = (
         await session.execute(query.order_by(Event.id.desc()))
     ).unique().scalars().all()

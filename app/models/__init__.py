@@ -1,7 +1,14 @@
 """ORM models. Importing this package registers every mapper."""
 from app.models.booking import Reservation, ReservationItem
 from app.models.catalog import Artist, SeatMapTemplate, Venue
-from app.models.event import Event, SeatInstance, Showtime, ShowtimeTier, TicketTier
+from app.models.event import (
+    Event,
+    SeatInstance,
+    Showtime,
+    ShowtimeTier,
+    TicketTier,
+    event_artists,
+)
 from app.models.organizer import GateStaffAssignment, OrganizerProfile
 from app.models.order import (
     Order,
@@ -39,4 +46,5 @@ __all__ = [
     "UserRole",
     "Venue",
     "WalletTransaction",
+    "event_artists",
 ]

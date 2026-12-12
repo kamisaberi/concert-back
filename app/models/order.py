@@ -79,7 +79,7 @@ class Order(PKMixin, TimestampMixin, Base):
 
     event: Mapped["Event"] = relationship()  # noqa: F821
     showtime: Mapped["Showtime"] = relationship()  # noqa: F821
-    user: Mapped["User"] = relationship()  # noqa: F821
+    user: Mapped["User"] = relationship(foreign_keys=[user_id])  # noqa: F821
     tickets: Mapped[list["Ticket"]] = relationship(
         back_populates="order", cascade="all, delete-orphan"
     )

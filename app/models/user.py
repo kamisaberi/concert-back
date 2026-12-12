@@ -48,7 +48,9 @@ class User(PKMixin, TimestampMixin, Base):
         back_populates="user", cascade="all, delete-orphan"
     )
     staff_assignments: Mapped[list["GateStaffAssignment"]] = relationship(  # noqa: F821
-        back_populates="staff", cascade="all, delete-orphan"
+        back_populates="staff",
+        cascade="all, delete-orphan",
+        foreign_keys="GateStaffAssignment.staff_id",
     )
 
     @property

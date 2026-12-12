@@ -35,6 +35,7 @@ from app.models import (
     SeatInstance,
     SeatMapTemplate,
     Showtime,
+    ShowtimeTier,
     Ticket,
     TicketTier,
     User,
@@ -496,11 +497,16 @@ async def _seed_orders(
             )
             if seats:
                 seat.status = "sold"
-        showtime_tier = next(
-            (i for i in showtime.inventory if i.tier_id == tier.id), None
-        )
-        if showtime_tier is not None:
-            showtime_tier.sold_count += count
+        inventory = (
+            await session.execute(
+                select(ShowtimeTier).where(
+                    ShowtimeTier.showtime_id == showtime.id,
+                    ShowtimeTier.tier_id == tier.id,
+                )
+            )
+        ).scalar_one_or_none()
+        if inventory is not None:
+            inventory.sold_count += count
 
         await record_transaction(
             session,
