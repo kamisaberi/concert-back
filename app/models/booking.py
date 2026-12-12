@@ -34,7 +34,7 @@ class Reservation(PKMixin, TimestampMixin, Base):
     # reservations and orders tables.
     converted_order_id: Mapped[int | None] = mapped_column(Integer, index=True)
 
-    items: Mapped[list["ReservationItem"]] = relationship(
+    items: Mapped[list[ReservationItem]] = relationship(
         back_populates="reservation", cascade="all, delete-orphan"
     )
 
@@ -56,6 +56,6 @@ class ReservationItem(PKMixin, Base):
     unit_price_toman: Mapped[int] = mapped_column(Integer, default=0)
     seat_label: Mapped[str | None] = mapped_column(String(40))
 
-    reservation: Mapped["Reservation"] = relationship(back_populates="items")
-    tier: Mapped["TicketTier"] = relationship()  # noqa: F821
-    seat: Mapped["SeatInstance | None"] = relationship()  # noqa: F821
+    reservation: Mapped[Reservation] = relationship(back_populates="items")
+    tier: Mapped[TicketTier] = relationship()  # noqa: F821
+    seat: Mapped[SeatInstance | None] = relationship()  # noqa: F821

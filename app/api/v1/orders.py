@@ -13,8 +13,8 @@ from app.core.i18n import pick, resolve_lang
 from app.models import Event, Order, Showtime, Ticket
 from app.serializers import order_out, paginate, ticket_out
 from app.services.pdf_service import build_ticket_pdf
-from app.services.queries import get_order
 from app.services.qr_service import qr_png
+from app.services.queries import get_order
 
 router = APIRouter(tags=["Orders & e-tickets"])
 

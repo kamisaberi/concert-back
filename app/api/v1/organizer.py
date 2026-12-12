@@ -25,8 +25,8 @@ from app.models import (
     Venue,
     WalletTransaction,
 )
-from app.schemas.organizer import OrganizerApply, PayoutCreate, PromoCreate, StaffCreate
 from app.schemas.event import EventCreate, EventUpdate
+from app.schemas.organizer import OrganizerApply, PayoutCreate, PromoCreate, StaffCreate
 from app.serializers import (
     event_detail,
     event_summary,

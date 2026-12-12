@@ -65,14 +65,16 @@ async def mock_shaparak_page(authority: str, session: SessionDep) -> HTMLRespons
         raise not_found("Order")
 
     base = settings.backend_base_url + settings.api_v1_prefix
+    ok_href = f"{base}/payments/shaparak/mock-complete?authority={authority}&outcome=success"
+    no_href = f"{base}/payments/shaparak/mock-complete?authority={authority}&outcome=fail"
     body = f"""
       <div class="brand">ARYOTIK · Shaparak</div>
       <h1>درگاه پرداخت آزمایشی</h1>
       <p>سفارش {order.code}</p>
       <div class="amount">{order.total_toman:,} تومان</div>
       <div class="row">
-        <a class="btn ok" href="{base}/payments/shaparak/mock-complete?authority={authority}&outcome=success">پرداخت موفق</a>
-        <a class="btn no" href="{base}/payments/shaparak/mock-complete?authority={authority}&outcome=fail">پرداخت ناموفق</a>
+        <a class="btn ok" href="{ok_href}">پرداخت موفق</a>
+        <a class="btn no" href="{no_href}">پرداخت ناموفق</a>
       </div>
       <div class="muted">این صفحه شبیه‌ساز درگاه بانکی برای نسخه آزمایشی است.</div>
     """

@@ -1,0 +1,47 @@
+[project]
+name = "aryotik-backend"
+version = "1.0.0"
+description = "Bilingual entertainment & event-ticketing marketplace API (FastAPI)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0.30",
+    "aiosqlite>=0.20",
+    "asyncpg>=0.29",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "email-validator>=2.1",
+    "PyJWT>=2.8",
+    "python-multipart>=0.0.9",
+    "alembic>=1.13",
+    "jinja2>=3.1",
+    "qrcode[pil]>=7.4",
+    "pillow>=10.3",
+    "reportlab>=4.2",
+    "arabic-reshaper>=3.0",
+    "python-bidi>=0.4.2",
+    "python-dateutil>=2.9",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27", "pytest>=8.2", "pytest-asyncio>=0.23", "ruff>=0.5"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# Data-heavy seed catalogue and demo scripts contain long bilingual literals.
+"app/db/seed.py" = ["E501"]
+"scripts/*" = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

@@ -1,11 +1,7 @@
 """Shared schema helpers and generic envelopes."""
 from __future__ import annotations
 
-from typing import Generic, TypeVar
-
 from pydantic import BaseModel, ConfigDict
-
-T = TypeVar("T")
 
 
 class ORMModel(BaseModel):
@@ -21,11 +17,6 @@ class Pagination(BaseModel):
     page: int
     limit: int
     total_pages: int
-
-
-class Page(BaseModel, Generic[T]):
-    items: list[T]
-    pagination: Pagination
 
 
 class LocalizedText(BaseModel):

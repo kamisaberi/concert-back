@@ -22,7 +22,6 @@ from app.models import (
 from app.services.pricing import evaluate_promo, totals_for
 from app.services.queries import get_reservation, get_showtime
 
-
 # ── availability ─────────────────────────────────────────────────────────────
 
 

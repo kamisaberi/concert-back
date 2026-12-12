@@ -9,7 +9,6 @@ from app.models.event import (
     TicketTier,
     event_artists,
 )
-from app.models.organizer import GateStaffAssignment, OrganizerProfile
 from app.models.order import (
     Order,
     OrderStatus,
@@ -18,6 +17,7 @@ from app.models.order import (
     Ticket,
     WalletTransaction,
 )
+from app.models.organizer import GateStaffAssignment, OrganizerProfile
 from app.models.system import CmsBanner, PlatformSetting
 from app.models.user import Favorite, OtpCode, User, UserRole
 

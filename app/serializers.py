@@ -5,7 +5,7 @@ existing frontend components can consume them with minimal mapping.
 """
 from __future__ import annotations
 
-from typing import Iterable
+from collections.abc import Iterable
 
 from sqlalchemy import inspect
 
@@ -15,8 +15,8 @@ from app.models import (
     Artist,
     CmsBanner,
     Event,
-    OrganizerProfile,
     Order,
+    OrganizerProfile,
     PayoutRequest,
     PromoCode,
     Reservation,

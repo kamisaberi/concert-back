@@ -285,10 +285,6 @@ EVENTS = [
 ]
 
 
-def _summary_fa(text_en: str) -> str:
-    return text_en
-
-
 async def _seed_catalog(session: AsyncSession) -> tuple[dict, dict]:
     venues: dict[str, Venue] = {}
     for data in VENUES:
@@ -479,7 +475,7 @@ async def _seed_orders(
         session.add(order)
         await session.flush()
 
-        for index, seat in enumerate(seats):
+        for seat in seats:
             code = ticket_code()
             session.add(
                 Ticket(
@@ -696,7 +692,7 @@ async def seed_all(session: AsyncSession) -> None:
         PayoutRequest(
             code="PO-SEED0001",
             organizer_id=live_org.id,
-            amount_toman=50_000_000,
+            amount_toman=2_000_000,
             sheba_iban="IR820170000000987654321098",
             status="pending",
         )

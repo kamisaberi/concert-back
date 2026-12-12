@@ -35,7 +35,7 @@ class OrganizerProfile(PKMixin, TimestampMixin, Base):
     admin_note: Mapped[str | None] = mapped_column(Text)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime)
 
-    user: Mapped["User"] = relationship(back_populates="organizer_profile")  # noqa: F821
+    user: Mapped[User] = relationship(back_populates="organizer_profile")  # noqa: F821
 
 
 class GateStaffAssignment(PKMixin, TimestampMixin, Base):
@@ -52,7 +52,7 @@ class GateStaffAssignment(PKMixin, TimestampMixin, Base):
     )
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    staff: Mapped["User"] = relationship(  # noqa: F821
+    staff: Mapped[User] = relationship(  # noqa: F821
         back_populates="staff_assignments", foreign_keys=[staff_id]
     )
-    event: Mapped["Event"] = relationship()  # noqa: F821
+    event: Mapped[Event] = relationship()  # noqa: F821

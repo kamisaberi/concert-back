@@ -12,8 +12,8 @@ from __future__ import annotations
 import asyncio
 import sys
 
-from app.db.session import AsyncSessionLocal, Base, engine, init_models
 from app.db.seed import seed_all
+from app.db.session import AsyncSessionLocal, Base, engine, init_models
 
 
 async def _initdb() -> None:

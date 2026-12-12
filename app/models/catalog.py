@@ -1,13 +1,12 @@
 """Catalog models: venues, reusable seat-map templates and artists."""
 from __future__ import annotations
 
-
 from sqlalchemy import (
+    JSON,
     Boolean,
     Float,
     ForeignKey,
     Integer,
-    JSON,
     String,
     Text,
 )
@@ -37,10 +36,10 @@ class Venue(PKMixin, TimestampMixin, Base):
     map_lng: Mapped[float | None] = mapped_column(Float)
     phone: Mapped[str | None] = mapped_column(String(40))
 
-    seat_maps: Mapped[list["SeatMapTemplate"]] = relationship(
+    seat_maps: Mapped[list[SeatMapTemplate]] = relationship(
         back_populates="venue", cascade="all, delete-orphan"
     )
-    events: Mapped[list["Event"]] = relationship(back_populates="venue")  # noqa: F821
+    events: Mapped[list[Event]] = relationship(back_populates="venue")  # noqa: F821
 
 
 class SeatMapTemplate(PKMixin, TimestampMixin, Base):
@@ -57,7 +56,7 @@ class SeatMapTemplate(PKMixin, TimestampMixin, Base):
     layout: Mapped[dict] = mapped_column(JSON, default=dict)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    venue: Mapped["Venue | None"] = relationship(back_populates="seat_maps")
+    venue: Mapped[Venue | None] = relationship(back_populates="seat_maps")
 
 
 class Artist(PKMixin, TimestampMixin, Base):

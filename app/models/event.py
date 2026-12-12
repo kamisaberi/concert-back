@@ -4,12 +4,12 @@ from __future__ import annotations
 from datetime import datetime
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     Column,
     DateTime,
     ForeignKey,
     Integer,
-    JSON,
     Numeric,
     String,
     Table,
@@ -83,15 +83,15 @@ class Event(PKMixin, TimestampMixin, Base):
     start_date: Mapped[datetime | None] = mapped_column(DateTime, index=True)
     end_date: Mapped[datetime | None] = mapped_column(DateTime)
 
-    venue: Mapped["Venue"] = relationship(back_populates="events")  # noqa: F821
-    organizer: Mapped["User"] = relationship()  # noqa: F821
-    artists: Mapped[list["Artist"]] = relationship(secondary=event_artists)  # noqa: F821
-    tiers: Mapped[list["TicketTier"]] = relationship(
+    venue: Mapped[Venue] = relationship(back_populates="events")  # noqa: F821
+    organizer: Mapped[User] = relationship()  # noqa: F821
+    artists: Mapped[list[Artist]] = relationship(secondary=event_artists)  # noqa: F821
+    tiers: Mapped[list[TicketTier]] = relationship(
         back_populates="event",
         cascade="all, delete-orphan",
         order_by="TicketTier.sort_order",
     )
-    showtimes: Mapped[list["Showtime"]] = relationship(
+    showtimes: Mapped[list[Showtime]] = relationship(
         back_populates="event",
         cascade="all, delete-orphan",
         order_by="Showtime.start_at",
@@ -116,8 +116,8 @@ class TicketTier(PKMixin, TimestampMixin, Base):
     color: Mapped[str] = mapped_column(String(20), default="regular")
     sort_order: Mapped[int] = mapped_column(Integer, default=0)
 
-    event: Mapped["Event"] = relationship(back_populates="tiers")
-    showtime_inventory: Mapped[list["ShowtimeTier"]] = relationship(
+    event: Mapped[Event] = relationship(back_populates="tiers")
+    showtime_inventory: Mapped[list[ShowtimeTier]] = relationship(
         back_populates="tier", cascade="all, delete-orphan"
     )
 
@@ -134,11 +134,11 @@ class Showtime(PKMixin, TimestampMixin, Base):
     hall: Mapped[str | None] = mapped_column(String(120))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    event: Mapped["Event"] = relationship(back_populates="showtimes")
-    inventory: Mapped[list["ShowtimeTier"]] = relationship(
+    event: Mapped[Event] = relationship(back_populates="showtimes")
+    inventory: Mapped[list[ShowtimeTier]] = relationship(
         back_populates="showtime", cascade="all, delete-orphan"
     )
-    seats: Mapped[list["SeatInstance"]] = relationship(
+    seats: Mapped[list[SeatInstance]] = relationship(
         back_populates="showtime", cascade="all, delete-orphan"
     )
 
@@ -157,8 +157,8 @@ class ShowtimeTier(PKMixin, Base):
     capacity: Mapped[int] = mapped_column(Integer, default=0)
     sold_count: Mapped[int] = mapped_column(Integer, default=0)
 
-    showtime: Mapped["Showtime"] = relationship(back_populates="inventory")
-    tier: Mapped["TicketTier"] = relationship(back_populates="showtime_inventory")
+    showtime: Mapped[Showtime] = relationship(back_populates="inventory")
+    tier: Mapped[TicketTier] = relationship(back_populates="showtime_inventory")
 
 
 class SeatInstance(PKMixin, Base):
@@ -181,8 +181,8 @@ class SeatInstance(PKMixin, Base):
         ForeignKey("reservations.id", ondelete="SET NULL"), index=True
     )
 
-    showtime: Mapped["Showtime"] = relationship(back_populates="seats")
-    tier: Mapped["TicketTier"] = relationship()
+    showtime: Mapped[Showtime] = relationship(back_populates="seats")
+    tier: Mapped[TicketTier] = relationship()
 
     @property
     def label(self) -> str:

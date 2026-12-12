@@ -11,10 +11,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.v1.router import api_router
 from app.core.config import settings
 from app.core.exceptions import AppError
 from app.db.session import AsyncSessionLocal, dispose_engine, init_models
-from app.api.v1.router import api_router
 from app.tasks.release_expired import release_expired_loop
 
 logging.basicConfig(level=logging.INFO)

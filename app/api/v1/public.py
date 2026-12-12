@@ -7,17 +7,17 @@ from fastapi import APIRouter, Query, Request
 from sqlalchemy import func, select
 
 from app.api.deps import OptionalUser, SessionDep
-from app.core.i18n import L
 from app.core.exceptions import not_found
+from app.core.i18n import L
 from app.models import (
     Artist,
     CmsBanner,
     Event,
-    Event as EventModel,
     TicketTier,
     Venue,
     event_artists,
 )
+from app.models import Event as EventModel
 from app.serializers import (
     artist_detail,
     artist_summary,
@@ -37,10 +37,16 @@ CATEGORIES = [
      "description": L("اکران‌های تازه، کلاسیک‌ها و سانس‌های آخر شب.", "Premieres, classics and late-night screenings."),
      "icon": "Film", "image": "/images/hero-cinema.jpg", "accent": "from-sky-500/20 to-blue-900/10"},
     {"slug": "concerts", "category": "concert", "name": L("کنسرت", "Concerts"),
-     "description": L("تورهای بزرگ، اجراهای صمیمی و افسانه‌های زنده.", "Arena tours, intimate sessions and live legends."),
+     "description": L(
+         "تورهای بزرگ، اجراهای صمیمی و افسانه‌های زنده.",
+         "Arena tours, intimate sessions and live legends.",
+     ),
      "icon": "Music2", "image": "/images/hero-concert.jpg", "accent": "from-rose-500/20 to-red-900/10"},
     {"slug": "theater", "category": "theater", "name": L("تئاتر", "Theater"),
-     "description": L("نمایش‌های جسور، موزیکال‌ها و صحنه‌های فراموش‌نشدنی.", "Bold plays, musicals and unforgettable stagecraft."),
+     "description": L(
+         "نمایش‌های جسور، موزیکال‌ها و صحنه‌های فراموش‌نشدنی.",
+         "Bold plays, musicals and unforgettable stagecraft.",
+     ),
      "icon": "Drama", "image": "/images/hero-theater.jpg", "accent": "from-fuchsia-500/20 to-purple-900/10"},
     {"slug": "celebrities", "category": "celebrity", "name": L("سلبریتی‌ها", "Celebrities"),
      "description": L("از نزدیک با چهره‌های پشت هنر آشنا شوید.", "Meet the faces behind the art, up close."),

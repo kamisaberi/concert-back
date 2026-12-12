@@ -18,7 +18,7 @@ from app.db.session import Base
 from app.models.mixins import PKMixin, TimestampMixin
 
 
-class UserRole(str, enum.Enum):
+class UserRole(enum.StrEnum):
     customer = "customer"
     organizer = "organizer"
     admin = "admin"
@@ -41,13 +41,13 @@ class User(PKMixin, TimestampMixin, Base):
     is_phone_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     is_email_verified: Mapped[bool] = mapped_column(Boolean, default=False)
 
-    organizer_profile: Mapped["OrganizerProfile | None"] = relationship(  # noqa: F821
+    organizer_profile: Mapped[OrganizerProfile | None] = relationship(  # noqa: F821
         back_populates="user", uselist=False, cascade="all, delete-orphan"
     )
-    favorites: Mapped[list["Favorite"]] = relationship(
+    favorites: Mapped[list[Favorite]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
-    staff_assignments: Mapped[list["GateStaffAssignment"]] = relationship(  # noqa: F821
+    staff_assignments: Mapped[list[GateStaffAssignment]] = relationship(  # noqa: F821
         back_populates="staff",
         cascade="all, delete-orphan",
         foreign_keys="GateStaffAssignment.staff_id",
@@ -87,5 +87,5 @@ class Favorite(PKMixin, Base):
         DateTime, default=datetime.utcnow, nullable=False
     )
 
-    user: Mapped["User"] = relationship(back_populates="favorites")
-    event: Mapped["Event"] = relationship()  # noqa: F821
+    user: Mapped[User] = relationship(back_populates="favorites")
+    event: Mapped[Event] = relationship()  # noqa: F821

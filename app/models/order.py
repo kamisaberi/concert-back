@@ -20,7 +20,7 @@ from app.db.session import Base
 from app.models.mixins import PKMixin, TimestampMixin
 
 
-class OrderStatus(str, enum.Enum):
+class OrderStatus(enum.StrEnum):
     pending = "pending"
     paid = "paid"
     failed = "failed"
@@ -77,10 +77,10 @@ class Order(PKMixin, TimestampMixin, Base):
     paid_at: Mapped[datetime | None] = mapped_column(DateTime)
     refunded_at: Mapped[datetime | None] = mapped_column(DateTime)
 
-    event: Mapped["Event"] = relationship()  # noqa: F821
-    showtime: Mapped["Showtime"] = relationship()  # noqa: F821
-    user: Mapped["User"] = relationship(foreign_keys=[user_id])  # noqa: F821
-    tickets: Mapped[list["Ticket"]] = relationship(
+    event: Mapped[Event] = relationship()  # noqa: F821
+    showtime: Mapped[Showtime] = relationship()  # noqa: F821
+    user: Mapped[User] = relationship(foreign_keys=[user_id])  # noqa: F821
+    tickets: Mapped[list[Ticket]] = relationship(
         back_populates="order", cascade="all, delete-orphan"
     )
 
@@ -113,10 +113,10 @@ class Ticket(PKMixin, TimestampMixin, Base):
         ForeignKey("users.id", ondelete="SET NULL")
     )
 
-    order: Mapped["Order"] = relationship(back_populates="tickets")
-    event: Mapped["Event"] = relationship()  # noqa: F821
-    showtime: Mapped["Showtime"] = relationship()  # noqa: F821
-    tier: Mapped["TicketTier"] = relationship()  # noqa: F821
+    order: Mapped[Order] = relationship(back_populates="tickets")
+    event: Mapped[Event] = relationship()  # noqa: F821
+    showtime: Mapped[Showtime] = relationship()  # noqa: F821
+    tier: Mapped[TicketTier] = relationship()  # noqa: F821
 
 
 class WalletTransaction(PKMixin, Base):
