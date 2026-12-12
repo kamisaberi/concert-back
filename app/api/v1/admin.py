@@ -118,7 +118,8 @@ async def list_event_submissions(
     user: AdminUser, session: SessionDep, status: str = "pending"
 ) -> dict:
     query = select(Event).where(Event.approval_status == status).options(
-        joinedload(Event.organizer).joinedload(User.organizer_profile)
+        joinedload(Event.organizer).joinedload(User.organizer_profile),
+        joinedload(Event.venue),
     )
     rows = (
         await session.execute(query.order_by(Event.id.desc()))
@@ -144,6 +145,20 @@ async def list_event_submissions(
                 else "",
             }
             if getattr(event, "organizer", None)
+            else None,
+            "venue": {
+                "fa": event.venue.name_fa,
+                "en": event.venue.name_en,
+            }
+            if event.venue
+            else None,
+            "capacity": event.venue.capacity if event.venue else None,
+            "description": {
+                "fa": (event.description_fa or [""])[0],
+                "en": (event.description_en or [""])[0],
+            },
+            "submitted_at": event.created_at.isoformat() + "Z"
+            if event.created_at
             else None,
         }
         items.append(data)
