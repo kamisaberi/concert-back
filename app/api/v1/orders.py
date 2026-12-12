@@ -14,7 +14,7 @@ from app.models import Event, Order, Showtime, Ticket
 from app.serializers import order_out, paginate, ticket_out
 from app.services.pdf_service import build_ticket_pdf
 from app.services.qr_service import qr_png
-from app.services.queries import get_order
+from app.services.queries import get_order, order_options
 
 router = APIRouter(tags=["Orders & e-tickets"])
 
@@ -59,6 +59,20 @@ async def my_order_detail(order_id: int, user: CurrentUser, session: SessionDep)
         raise not_found("Order")
     if order.user_id != user.id:
         raise forbidden("This order belongs to another account.")
+    return order_out(order)
+
+
+@router.get("/orders/me/by-code/{code}")
+async def my_order_by_code(code: str, user: CurrentUser, session: SessionDep) -> dict:
+    order = (
+        await session.execute(
+            select(Order)
+            .where(Order.code == code, Order.user_id == user.id)
+            .options(*order_options())
+        )
+    ).unique().scalar_one_or_none()
+    if order is None:
+        raise not_found("Order")
     return order_out(order)
 
 
