@@ -55,6 +55,7 @@ class Settings(BaseSettings):
     sms_provider: str = "console"
     shaparak_mock: bool = True
     frontend_base_url: str = "http://localhost:3000"
+    backend_base_url: str = "http://localhost:8000"
 
     # ── derived helpers ──────────────────────────────────────────────────
     @property

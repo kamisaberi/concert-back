@@ -11,6 +11,7 @@ from app.core.exceptions import bad_request, conflict, not_found
 from app.core.security import reservation_code, utcnow
 from app.models import (
     Event,
+    PromoCode,
     Reservation,
     ReservationItem,
     SeatInstance,
@@ -295,9 +296,7 @@ async def apply_promo(
     normalized = code.strip().upper()
     promo = (
         await session.execute(
-            select(PromoCode_model()).where(
-                func.upper(PromoCode_model().code) == normalized
-            )
+            select(PromoCode).where(func.upper(PromoCode.code) == normalized)
         )
     ).scalar_one_or_none()
     valid, discount, message = evaluate_promo(promo, reservation.subtotal_toman)
@@ -320,9 +319,3 @@ async def apply_promo(
         "new_final_amount_toman": totals["total_toman"],
         "message": "ok",
     }
-
-
-def PromoCode_model():
-    from app.models import PromoCode
-
-    return PromoCode
