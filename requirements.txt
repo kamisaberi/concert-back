@@ -1,0 +1,20 @@
+# Aryotik backend — runtime dependencies
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0.30
+aiosqlite>=0.20
+asyncpg>=0.29
+greenlet>=3.0
+pydantic>=2.7
+pydantic-settings>=2.3
+email-validator>=2.1
+PyJWT>=2.8
+python-multipart>=0.0.9
+alembic>=1.13
+jinja2>=3.1
+qrcode[pil]>=7.4
+pillow>=10.3
+reportlab>=4.2
+arabic-reshaper>=3.0
+python-bidi>=0.4.2
+python-dateutil>=2.9
