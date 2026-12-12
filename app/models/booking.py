@@ -30,9 +30,9 @@ class Reservation(PKMixin, TimestampMixin, Base):
     promo_code: Mapped[str | None] = mapped_column(String(40))
 
     expires_at: Mapped[datetime] = mapped_column(DateTime, index=True, nullable=False)
-    converted_order_id: Mapped[int | None] = mapped_column(
-        ForeignKey("orders.id", ondelete="SET NULL")
-    )
+    # Plain integer (not a FK) to avoid a circular dependency between the
+    # reservations and orders tables.
+    converted_order_id: Mapped[int | None] = mapped_column(Integer, index=True)
 
     items: Mapped[list["ReservationItem"]] = relationship(
         back_populates="reservation", cascade="all, delete-orphan"

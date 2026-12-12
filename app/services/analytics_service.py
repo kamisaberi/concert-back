@@ -5,6 +5,7 @@ from datetime import timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.core.security import utcnow
 from app.models import Event, Order, PayoutRequest, Ticket, TicketTier, User
@@ -40,8 +41,10 @@ async def organizer_dashboard(
     session: AsyncSession, organizer: User, date_range: str | None = None
 ) -> dict:
     start = _range_start(date_range)
-    stmt = select(Order).where(
-        Order.organizer_id == organizer.id, Order.status == "paid"
+    stmt = (
+        select(Order)
+        .where(Order.organizer_id == organizer.id, Order.status == "paid")
+        .options(selectinload(Order.tickets))
     )
     if start is not None:
         stmt = stmt.where(Order.created_at >= start)

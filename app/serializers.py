@@ -38,7 +38,13 @@ def _float(value) -> float:
 
 
 def user_public(user: User, *, include_profile: bool = True) -> dict:
-    profile = getattr(user, "organizer_profile", None)
+    from sqlalchemy import inspect
+
+    profile = None
+    if include_profile:
+        state = inspect(user)
+        if "organizer_profile" not in state.unloaded:
+            profile = user.organizer_profile
     data = {
         "id": user.id,
         "full_name": user.full_name,
